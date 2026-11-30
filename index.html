@@ -8,25 +8,29 @@
 <meta name="theme-color" content="#09090b">
 <link rel="icon" href="public/icon.png">
 <style>
-:root{--bg:#09090b;--panel:#18181b;--line:#27272a;--text:#f4f4f5;--mute:#a1a1aa;--em:#10b981;--em2:#34d399}
+:root{--bg:#09090b;--panel:#121215;--line:#27272a;--text:#f4f4f5;--mute:#a1a1aa;--em:#10b981;--em2:#34d399}
 *{box-sizing:border-box}html{color-scheme:dark}
-body{margin:0;background:radial-gradient(900px 500px at 50% -10%,rgba(16,185,129,.14),transparent 60%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
-main{max-width:760px;margin:0 auto;padding:56px 20px 64px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+main{max-width:720px;margin:0 auto;padding:56px 20px 64px}
 .logo{display:block;width:96px;height:96px;margin:0 auto 18px;border-radius:22px;box-shadow:0 0 40px rgba(16,185,129,.25)}
 h1{margin:0;text-align:center;font-size:clamp(30px,6vw,44px);letter-spacing:-.02em}h1 span{color:var(--em)}
 .tag{margin:10px auto 0;max-width:520px;text-align:center;color:var(--mute)}
-.card{margin-top:34px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;text-align:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:14px;background:linear-gradient(#10b981,#059669);color:#04130d;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 0 28px rgba(16,185,129,.3);transition:filter .15s,transform .05s}
+.card{margin-top:34px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px 22px;text-align:center}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:460px;margin:0 auto;min-height:72px;border-radius:16px;background:#10b981;color:#04130d;font-weight:800;font-size:20px;text-decoration:none;transition:filter .15s,transform .05s}
 .btn:hover{filter:brightness(1.1)}.btn:active{transform:translateY(1px)}
 .meta{margin-top:12px;color:var(--mute);font-size:13px}.meta b{color:var(--text);font-weight:600}
-.alts{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.alts{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .alts a{color:var(--em2);text-decoration:none;font-size:13px;padding:7px 12px;border:1px solid var(--line);border-radius:999px}
 .alts a:hover{border-color:var(--em)}
-h2{font-size:15px;text-transform:uppercase;letter-spacing:.14em;color:var(--mute);margin:40px 0 14px}
-.steps{display:grid;gap:12px}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.step b{color:var(--em2)}.step p{margin:4px 0 0;color:var(--mute);font-size:14px}
-kbd,code{background:#27272a;border-radius:6px;padding:1px 7px;font-size:.92em}
+details{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+summary{cursor:pointer;list-style:none;padding:14px 0;font-size:14px;color:var(--mute);display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--em2)}details[open] summary:after{content:"\2212"}
+details p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.cmd{display:flex;align-items:center;gap:8px;background:#09090b;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 14px}
+.cmd code{flex:1;overflow-x:auto;white-space:nowrap;font-size:13px;color:var(--em2)}
+.cmd button{background:#18181b;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.cmd button:hover{border-color:var(--em)}
+kbd{background:#27272a;border-radius:6px;padding:1px 7px;font-size:.92em}
 footer{margin-top:44px;text-align:center;color:#71717a;font-size:13px}footer a{color:var(--mute)}
 </style>
 </head>
@@ -42,15 +46,22 @@ footer{margin-top:44px;text-align:center;color:#71717a;font-size:13px}footer a{c
   <div id="alts" class="alts"></div>
 </section>
 
-<h2>First launch</h2>
-<div class="steps">
-  <div class="step"><b>Windows</b><p>SmartScreen may say "Windows protected your PC" because the app is not code-signed yet. Click <kbd>More info</kbd> then <kbd>Run anyway</kbd>. The Portable version needs no installation.</p></div>
-  <div class="step"><b>macOS</b><p>The app is not notarized. Open the .dmg, drag KlickLab to Applications, then <kbd>Right-click</kbd> the app and choose <kbd>Open</kbd> (once). Works on Intel and Apple Silicon.</p></div>
-  <div class="step"><b>Linux</b><p>AppImage: <code>chmod +x KlickLab-*.AppImage</code> and run it. Debian / Ubuntu: install the .deb.</p></div>
-  <div class="step"><b>AI Stem Engine</b><p>Splitting a song into stems needs a one-time download (about 1 GB). KlickLab fetches it automatically the first time you split a song; no Python or terminal needed.</p></div>
-</div>
+<details id="tipMac">
+  <summary>First launch on macOS</summary>
+  <p>The app is not notarized. If macOS says it cannot be opened, drag KlickLab to Applications and run this once in Terminal:</p>
+  <div class="cmd"><code id="cmdText">xattr -cr /Applications/KlickLab.app</code><button id="cp" type="button">Copy</button></div>
+  <p>Or: right-click the app, choose <kbd>Open</kbd>, then <kbd>Open</kbd> again.</p>
+</details>
+<details>
+  <summary>First launch on Windows</summary>
+  <p>SmartScreen may say "Windows protected your PC" because the app is not code-signed yet. Click <kbd>More info</kbd>, then <kbd>Run anyway</kbd>. KlickLab then updates itself in the background.</p>
+</details>
+<details>
+  <summary>AI Stem Engine</summary>
+  <p>Splitting a song into stems needs a one-time download (about 1 GB). KlickLab fetches it automatically the first time you split a song; no Python or terminal needed.</p>
+</details>
 
-<footer>Updates are announced inside the app. <a href="https://github.com/xellly1337/klicklab-releases/releases">All releases</a></footer>
+<footer>Updates install from inside the app. <a href="https://github.com/xellly1337/klicklab-releases/releases">All releases</a></footer>
 </main>
 <script>
 (function(){
@@ -60,19 +71,25 @@ footer{margin-top:44px;text-align:center;color:#71717a;font-size:13px}footer a{c
   var names={windows:'Windows',mac:'macOS',linux:'Linux',other:'your system'};
   var dl=document.getElementById('dl'),meta=document.getElementById('meta'),alts=document.getElementById('alts');
   if(os!=='other')dl.textContent='Download for '+names[os];
+  if(os==='mac')document.getElementById('tipMac').open=true;
+  document.getElementById('cp').addEventListener('click',function(){
+    var b=this,t=document.getElementById('cmdText').textContent;
+    var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,done);
+    else{var r=document.createRange();r.selectNode(document.getElementById('cmdText'));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')}catch(e){}s.removeAllRanges();done()}
+  });
   function mb(n){return (n/1048576).toFixed(0)+' MB'}
-  function link(a){var l=document.createElement('a');l.href=a.browser_download_url;l.textContent=a.label;l.rel='noopener';return l}
   fetch('https://api.github.com/repos/xellly1337/klicklab-releases/releases/latest',{headers:{Accept:'application/vnd.github+json'}})
   .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
   .then(function(rel){
-    var as=rel.assets||[];
-    var pick=function(re){return as.filter(function(a){return re.test(a.name)&&!/blockmap/.test(a.name)})[0]};
+    var as=(rel.assets||[]).filter(function(a){return !/blockmap/.test(a.name)});
+    var pick=function(re){return as.filter(function(a){return re.test(a.name)})[0]};
     var win=pick(/Setup.*\.exe$/i),port=pick(/Portable.*\.exe$/i),dmg=pick(/\.dmg$/i),app=pick(/\.AppImage$/i),deb=pick(/\.deb$/i);
     var main={windows:win,mac:dmg,linux:app}[os];
     if(main){dl.href=main.browser_download_url;meta.innerHTML='<b>'+rel.tag_name+'</b> · '+main.name+' · '+mb(main.size)}
     else{dl.href=RELEASES+'/latest';meta.innerHTML='Latest version: <b>'+rel.tag_name+'</b>. Pick your system below.'}
     [[win,'Windows installer'],[port,'Windows portable'],[dmg,'macOS (.dmg)'],[app,'Linux AppImage'],[deb,'Linux .deb']].forEach(function(p){
-      if(p[0]&&p[0]!==main){p[0].label=p[1];alts.appendChild(link(p[0]))}
+      if(p[0]&&p[0]!==main){var l=document.createElement('a');l.href=p[0].browser_download_url;l.textContent=p[1];l.rel='noopener';alts.appendChild(l)}
     });
   })
   .catch(function(){dl.href=RELEASES+'/latest';meta.textContent='Opens the latest release on GitHub.'});
